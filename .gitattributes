@@ -1,0 +1,17 @@
+# 批处理为 GBK 编码 + CRLF 换行。禁止 git 做换行转换，
+# 保证任意环境 clone / 下载后都能直接双击运行（避免出现 LF 换行导致 cmd 异常）。
+*.bat -text
+
+# PowerShell 脚本为 UTF-8 BOM，强制 checkout 为 CRLF。
+*.ps1 text eol=crlf
+
+# 二进制文件禁止改写。
+*.dll binary
+*.zip binary
+
+# 文本源码统一 LF。
+*.md   text eol=lf
+*.py   text eol=lf
+*.cs   text eol=lf
+*.json text eol=lf
+*.txt  text eol=lf

@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+
+# 0.6 汉化版/ 是自包含成品目录（DLL + 脚本），必须纳入 git 以便直接下载使用
+zh_CN_translation/data_060.bak.*/
+
+# upstream/ 是上游 KeyStarr/SoloStone 的独立 clone，仅作参考，不纳入本仓库
+upstream/
+
+# 截图、版本归档、中间产物与 WorkBuddy 本地数据不入库（体积大 / 非发布内容）
+截图-*/
+截图/
+版本归档/
+zh_CN_translation/work/
+.workbuddy/
+
+# 发布包里的 stage 是临时拼装目录，只提交 zip
+发布包/stage/
