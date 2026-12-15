@@ -7,6 +7,8 @@
 > 上一代 v1.1 适配 SoloStone 0.6.0，已停止更新；0.7 起为主线。旧版可在
 > [Releases](https://github.com/MyMasterYi/SoloStone-zh-CN/releases) 历史中找到。
 
+**反馈 / 交流群**：QQ 群 `696678494`（安装问题、漏译、功能建议都可在群里反馈）。
+
 ## 快速开始
 
 1. 先把 SoloStone 更新到 **0.7.0**（存档会升级到 V22，启动器会自动备份；
