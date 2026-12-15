@@ -4,7 +4,7 @@
 
 > **本仓库**：<https://github.com/MyMasterYi/SoloStone-zh-CN>  
 > **上游项目**：<https://github.com/KeyStarr/SoloStone>  
-> **成品下载**：进入仓库 [Releases](https://github.com/MyMasterYi/SoloStone-zh-CN/releases) 页面，下载最新版 `SoloStone-0.6.0-zh-CN-v1.1.zip`，解压后双击 `一键汉化.bat` 即可。v1.1 在 v1.0 基础上补译了金色卡牌解锁页、存档删除弹窗、自绘卡组编辑器等 274 处漏译。
+> **成品下载**：进入仓库 [Releases](https://github.com/MyMasterYi/SoloStone-zh-CN/releases) 页面下载最新版。
 
 - **适配版本**：SoloStone **Alpha 0.6.0**（release `234b8809`）/ 炉石客户端 **37.2.0.258741**
 - **原版 0.6.0 下载**（先装原版再打补丁）：见[上游官方 v0.6.0 Release 页](https://github.com/KeyStarr/SoloStone/releases/tag/v0.6.0)
