@@ -1,12 +1,12 @@
-﻿# SoloStone 0.6.0 简体中文补丁 v1.0（首发稳定版）
+﻿# SoloStone 0.6.0 简体中文补丁 v1.1（补译稳定版）
 
 适配 SoloStone Alpha 0.6.0（release `234b8809`）/ 炉石客户端 37.2.0.258741。基于程序集级补丁完成全量汉化，游戏逻辑、卡牌规则、存档格式均未改动；只替换显示文本与内置数据里的文本。
 
 ## 下载
 
-下载下方附件 `SoloStone-0.6.0-zh-CN-v1.0.zip`（6 MB，自包含，无需 Python）。
+下载下方附件 `SoloStone-0.6.0-zh-CN-v1.1.zip`（6 MB，自包含，无需 Python）。
 
-> 本版本为独立项目的首发版本 v1.0，针对 SoloStone Alpha 0.6.0 完整适配。
+> 本版本在 v1.0 首发版基础上补齐漏译（金色卡牌解锁页、存档删除弹窗、自绘卡组编辑器/导航/结算等 274 处），针对 SoloStone Alpha 0.6.0 完整适配。「第一次做盒子适配」的用户可直接覆盖安装。
 
 ## 补丁要放在哪？
 
@@ -42,12 +42,13 @@
 - **全库审计**：对全部字符串做系统审计，补译 18 个面向玩家的方法（竞技场规则、卡组导入状态、报告预览与导出状态、存档启动提示、卡组操作失败提示、防火墙提示等）。内部配对键（Won/Abandoned/ Loaner: 等）、日志与原生本地化键保持英文不变。
 - 加载界面补译：Loading native match... → 正在加载原生对局……、Loading local card definitions... → 正在加载本地卡牌数据……、Exit → 退出；状态键 Loading 与品牌 SOLOSTONE 保持不变。
 - **本版新增**：去除屏幕右上角的 `SoloStone Offline Mod` 水印（仅清空显示文本，不影响任何功能或校验）；开包界面按钮 `Flip All` → `全部翻开`（按钮文案与开包过程中的动态文案都补译；内部按钮键 `SoloStoneFlipAllButton` 与日志保留英文）。
+- **v1.1 补译**：金色卡牌解锁页（`Premium cards unlocked` → `金色卡牌已解锁` 等）、存档删除失败提示、套牌编辑器与写入失败提示、制作/分解提示、竞技场提示、开包与配方库校验提示、存档删除弹窗（标题/正文/明细）、自绘卡组编辑器/导航/结算界面等 274 处玩家可见文案。比较键、`cardback-`/`heroskin-` 查找前缀及调试日志保持英文不变。
 - **一键还原**：安装 / 盒子适配 bat 均加选择菜单，选 2 可还原原版（DLL 从启动器 payload 取回并校验哈希，配置还原 `client.config`），自动备份并同步哈希。
 
 ## 校验
 
 ```
-SoloStone.Plugin.dll   0D0D19FCE1368B4CCD7C3291F9A5717A114E3285417B5B747837A745731D9B5C
+SoloStone.Plugin.dll   554FC1C4333C5E2A8FEE34C8614D6A4C46F1EB2BEB4A4EFA7F117BBE93A7620D
 SabberStoneCore.dll    5AAEDC7DC48FBECFB77D5180ECC51C3017F910A84169A99E7FB6D158DA065A53
 ```
 

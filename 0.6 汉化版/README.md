@@ -51,11 +51,12 @@
 - 第 8 版修订：事迹悬浮提示 Your achievements, points and rewards. → 你的成就、积分与奖励。
 - 全 DLL 英文残留补译（18 个方法）：竞技场规则、卡组导入状态、结算无奖励说明、报告预览/导出状态、个人套牌上限、卡组套件、存档启动提示、防火墙提示等；配对键（Won/Abandoned/save-missing/Loaner 等）保持不变
 - 加载界面补译：Loading native match... → 正在加载原生对局……、Loading local card definitions... → 正在加载本地卡牌数据……、Exit → 退出（状态键 Loading 与品牌 SOLOSTONE 保持不变）
+- v1.1 补译：金色卡牌解锁页、存档删除失败、套牌编辑/写入失败、制作/分解、竞技场、开包与配方库校验存档删除弹窗、自绘卡组编辑器/导航/结算界面等 274 处（比较键与日志不改）
 
 SHA-256
 
 ```
-SoloStone.Plugin.dll   0D0D19FCE1368B4CCD7C3291F9A5717A114E3285417B5B747837A745731D9B5C
+SoloStone.Plugin.dll   554FC1C4333C5E2A8FEE34C8614D6A4C46F1EB2BEB4A4EFA7F117BBE93A7620D
 SabberStoneCore.dll    5AAEDC7DC48FBECFB77D5180ECC51C3017F910A84169A99E7FB6D158DA065A53
 ```
 

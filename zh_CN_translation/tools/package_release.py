@@ -9,7 +9,7 @@ import datetime
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STAGE = os.path.join(REPO, "发布包", "stage")
 OUT_DIR = os.path.join(REPO, "发布包")
-VERSION = "v1.0"
+VERSION = "v1.1"
 ZIP_PATH = os.path.join(OUT_DIR, "SoloStone-0.6.0-zh-CN-%s.zip" % VERSION)
 
 DLLS = ["SoloStone.Plugin.dll", "SabberStoneCore.dll"]
@@ -110,11 +110,12 @@ pause
 ## 本版内容
 
 - 适配 SoloStone Alpha 0.6.0 / 炉石客户端 37.2.0.258741
-- 界面字符串 2225 处 / 146 方法；6 个嵌入数据资源；8333 主表 + 2389 overlay 套用官方简中译名
+- 界面字符串 2574 处 / 256 方法；6 个嵌入数据资源；8333 主表 + 2389 overlay 套用官方简中译名
 - 术语按炉石官方译名校准；84 套配方的说明与起手指南整段重译
 - 界面补译：报告弹窗、欢迎礼物统计、职业名、段位名与升级横幅、奖励类型、新挑战者 NPC 名、事迹悬浮提示
-- 全 DLL 字符串审计后补译 18 个面向玩家的方法（竞技场规则、卡组导入状态、报告预览/导出、存档启动提示等），配对键与日志保持英文；加载界面三条提示与 Exit 按钮也已中文化
+- 全 DLL 字符串审计后补译面向玩家的方法（竞技场规则、卡组导入状态、报告预览/导出、存档启动提示等），配对键与日志保持英文；加载界面三条提示与 Exit 按钮也已中文化
 - v1.0：去除右上角 `SoloStone Offline Mod` 水印；开包界面按钮 `Flip All` → `全部翻开`
+- v1.1：补译金色卡牌解锁页、存档删除弹窗、自绘卡组编辑器/导航/结算、套牌编辑与写入失败、制作/分解、竞技场、开包与配方库校验等玩家可见文案；比较键、查找前缀与日志保持英文
 - 新增可选的 `炉石传说盒子适配/` 目录，内含网易炉石盒子的配置适配脚本（默认不运行，不影响普通用户；不适用于 HDT / Firestone）
 - 安装 / 适配脚本均带选择菜单：选 **2** 可一键还原（DLL 还原源为启动器 payload 里的官方原版；盒子适配还原 `client.config`），自动备份并同步哈希
 

@@ -289,7 +289,7 @@ zh_CN_translation/
 - **基于版本**：SoloStone Alpha 0.6.0 / 炉石客户端 37.2.0.258741。
 - **官方 DLL SHA-256**：Plugin `2225A89C45C5D7882CF078F8B2E392F191504B3DB879A33EC9B21A1BE6ED4F0F`、
   SabberStoneCore `ED669FC870C377BBFFE740F727C02F2B3A42D5C88F565269A21980893F00B63C`。
-- **中文 DLL SHA-256**（v1.0 首发版，含加载界面补译、去水印与开包界面补译）：Plugin `0D0D19FCE1368B4CCD7C3291F9A5717A114E3285417B5B747837A745731D9B5C`、
+- **中文 DLL SHA-256**（v1.1，在 v1.0 基础上补译金色卡牌解锁页、存档删除提示、存档删除弹窗、自绘卡组编辑器/导航/结算界面等 274 处）：Plugin `554FC1C4333C5E2A8FEE34C8614D6A4C46F1EB2BEB4A4EFA7F117BBE93A7620D`、
   SabberStoneCore `5AAEDC7DC48FBECFB77D5180ECC51C3017F910A84169A99E7FB6D158DA065A53`。
 - 官方 DLL 更新后本补丁**不会自动适配**：启动器升级会覆盖插件，需等本仓库发布对应版本，或按「五」自行重建。
 - `recipes-v1.json` 的 `preview`（84 套）与 `guide.strategy`/`guide.mulligan`（84×2 段）已全部汉化为官方术语；`catalog-v1.json` 的 `Description` 亦已汉化。
