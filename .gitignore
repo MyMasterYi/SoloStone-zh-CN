@@ -1,7 +1,10 @@
 __pycache__/
 *.pyc
 
-# 0.6 汉化版/ 是自包含成品目录（DLL + 脚本），必须纳入 git 以便直接下载使用
+# 成品目录与发布 zip 只保留在本地，GitHub 成品统一从 Releases 下载（仓库不再重复存放大文件）
+0.6 汉化版/
+发布包/
+
 zh_CN_translation/data_060.bak.*/
 
 # upstream/ 是上游 KeyStarr/SoloStone 的独立 clone，仅作参考，不纳入本仓库

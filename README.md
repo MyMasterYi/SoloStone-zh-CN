@@ -12,10 +12,10 @@
 
 ## 快速开始（推荐）
 
-**补丁不用解压到游戏目录。** 把发布包 zip 解压到任意位置（桌面、下载文件夹都行），或直接下载仓库里的 `0.6 汉化版/` 文件夹，然后：
+**补丁不用解压到游戏目录。** 从上方 Releases 下载 zip，解压到任意位置（桌面、下载文件夹都行），然后：
 
 1. **退出游戏**（SoloStone 启动器和炉石客户端都要关掉）。
-2. 双击解压目录里的 **`一键汉化.bat`**（仓库里对应 `0.6 汉化版\一键汉化.bat`），直接回车选 **1 安装**（选 2 可还原原版）。脚本会：
+2. 双击解压目录里的 **`一键汉化.bat`**，直接回车选 **1 安装**（选 2 可还原原版）。脚本会：
    - 读取 `%LOCALAPPDATA%\SoloStone\install.json` 的 `clientPath`，**自动定位游戏安装目录**；
    - 备份游戏目录里现有的 DLL 为 `*.bak.<时间戳>`；
    - 把两个中文 DLL 复制到 `<clientPath>\BepInEx\plugins\`；
@@ -82,9 +82,7 @@ SoloStone-zh-CN/
 │                                      上游 AGPL-3.0 许可证与归属声明
 ├── SoloStone.Plugin.dll               0.6.0 中文版成品：界面（构建输出，直接替换用）
 ├── SabberStoneCore.dll                0.6.0 中文版成品：卡牌库（必须一起替换）
-├── 0.6 汉化版/                         自包含成品目录：两个 DLL + 一键汉化脚本（下载到任意位置即可运行）
 ├── 炉石传说盒子适配/                   可选：网易炉石盒子的 client.config 适配脚本（默认不运行）
-├── 发布包/                             Release 用 zip + 发布说明
 ├── zh_CN_translation/                 汉化工具链（源码核心）
 │   ├── README.md                      汉化补丁详细说明
 │   ├── rebuild.py                     从官方 DLL 重新生成两个中文 DLL
@@ -99,6 +97,9 @@ SoloStone-zh-CN/
 ├── upstream/                          上游 KeyStarr/SoloStone 的 clone（参考用，不纳入本仓库）
 └── 版本归档/                          本地回滚备份与截图（不纳入 git）
 ```
+
+> `0.6 汉化版/`（自包含成品目录）和 `发布包/`（Release 用 zip + 发布说明）只保留在本地、不纳入仓库；  
+> 成品统一从 [Releases](https://github.com/MyMasterYi/SoloStone-zh-CN/releases) 下载。
 
 ## 自己重新生成 / 改译文
 
