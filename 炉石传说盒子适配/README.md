@@ -15,7 +15,7 @@ File check failed: client.config, which another tool has changed since setup
 | **炉石传说盒子（网易）** | 在完整配置上追加 `[Log]` 段，`Version` / `Env` / `Port` 都还在 | ✅ 有效，一次适配即可 |
 | **HDT / Firestone** | 把文件**整体覆盖**成 26 字节，只剩 `[Log] FileSizeLimit.Int=-1` | ❌ **无效**。适配残缺配置后游戏读不到本地连接地址，进不去。玩 SoloStone 时请不要启动它们 |
 
-脚本只适配当前文件的哈希，无法凭空补回被删除的配置项，所以覆盖式改写不在它的能力范围内。
+脚本只适配当前文件的哈希，无法凭空补回被删除的配置项，所以覆盖式改写不在它的能力范围内。适配前脚本会校验必需项（`Env = 127.0.0.1`、`Port = 1119`、`ClientCheck = 0`、`Version` 存在），残缺配置或指向远程地址的配置会被直接拒绝，不会把校验基准改成破坏离线保护的配置。
 
 ## 用法
 
@@ -44,7 +44,7 @@ File check failed: client.config, which another tool has changed since setup
 .\sync_hdt.ps1 -Restore
 ```
 
-恢复会写回原版 `client.config`（151 字节，哈希 `F505B7ECB67CC62EAA1821E9D94DF167C4703F2793210C6427E95D40A27A6FA4`）并同步两处校验记录。
+恢复会写回原版 `client.config` 并同步两处校验记录；现有 `Locale` 行会保留（中文用户不会被打回 enUS），哈希按实际写入内容计算。适配/恢复失败时脚本会自动还原备份（含两处 JSON）。
 
 ## 注意
 

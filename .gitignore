@@ -5,7 +5,10 @@ __pycache__/
 0.6 汉化版/
 发布包/
 
-zh_CN_translation/data_060.bak.*/
+zh_CN_translation/data_070.bak.*/
+
+# test/ 是 0.7 汉化的测试/打包产物，不入库
+test/
 
 # upstream/ 是上游 KeyStarr/SoloStone 的独立 clone，仅作参考，不纳入本仓库
 upstream/

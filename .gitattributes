@@ -10,6 +10,8 @@
 *.zip binary
 
 # 文本源码统一 LF。
+# shell 脚本必须保持 LF，否则 Windows checkout 转 CRLF 后 shebang 失效。
+*.sh   text eol=lf
 *.md   text eol=lf
 *.py   text eol=lf
 *.cs   text eol=lf
