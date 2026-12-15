@@ -120,6 +120,7 @@ def make_readme(version, plugin_hash, core_hash, launcher_hash):
 
 自包含发布包：解压到**任意位置**后双击 `一键汉化.bat` 即可，不需要 Python、不需要仓库其它文件。
 完整更新日志见 `CHANGELOG.md`。
+反馈 / 交流群：QQ 群 696678494
 
 ## 补丁要放在哪？
 
@@ -232,6 +233,7 @@ echo.
 echo  SoloStone 0.7.0 简体中文补丁（界面 + 卡牌库）
 echo  补丁可以放在任意位置，脚本会自动找到游戏目录并安装。
 echo  请确认 SoloStone 启动器和炉石客户端都已关闭。
+echo  反馈 / 交流群：QQ 群 696678494
 echo.
 echo   1 = 安装中文补丁（默认）
 echo   2 = 还原为官方原版（英文界面；自动备份当前中文 DLL）
@@ -385,6 +387,9 @@ def main(argv):
             z.write(os.path.join(HIDDEN, 'stubs', fn), 'tools070/stubs/' + fn)
         z.write(HISTORY_PATH, 'tools070/hash_history.json')
         z.write(os.path.join(HIDDEN, 'CHANGELOG.md'), 'CHANGELOG.md')
+        vlog = os.path.join(HIDDEN, f'verify-{version}.log')
+        if os.path.exists(vlog):
+            z.write(vlog, f'verify-{version}.log')
         z.writestr('README-0.7.0.md', make_rebuild_readme(version))
     print('source zip', src_zip, os.path.getsize(src_zip), sha256(src_zip))
 

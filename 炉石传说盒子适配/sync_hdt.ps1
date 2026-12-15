@@ -6,6 +6,7 @@
 # 默认：把游戏目录当前 client.config 适配为启动器基准（盒子与 SoloStone 共存）。
 # 仅适用于"在完整配置上追加"的改写；HDT/Firestone 整体覆盖成残缺文件，本脚本无效。
 # -Restore：写回 SoloStone 原版配置与哈希（保留现有 Locale 行）。
+# 反馈 / 交流群：QQ 群 696678494
 # 适配前校验必需项（Env/Port/ClientCheck/Version），残缺或被改成远程地址的配置直接中止，
 # 避免把启动器校验基准改成会破坏离线保护的配置。
 $ErrorActionPreference = "Stop"

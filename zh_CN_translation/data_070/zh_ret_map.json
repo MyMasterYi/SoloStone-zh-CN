@@ -156,6 +156,38 @@
    "method": "TierRewardText",
    "pairs": [
     [
+     "trophy:legend-1",
+     "传说第 1 名"
+    ],
+    [
+     "trophy:legend",
+     "传说"
+    ],
+    [
+     "LegendDeck",
+     "传说套牌"
+    ],
+    [
+     "Snapshot",
+     "快照"
+    ],
+    [
+     "DeckKit",
+     "套牌礼包"
+    ],
+    [
+     "StarIndex",
+     "星级"
+    ],
+    [
+     "LegendNumber",
+     "传说名次"
+    ],
+    [
+     "Challengers",
+     "挑战者"
+    ],
+    [
      "Token",
      "卡牌令牌"
     ],

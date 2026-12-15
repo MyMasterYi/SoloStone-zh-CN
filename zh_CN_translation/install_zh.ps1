@@ -6,6 +6,7 @@
 #   SoloStone.exe           启动器界面（位于 %LOCALAPPDATA%\SoloStone\app\）
 # 流程：备份现有文件 -> 替换 -> 调用 sync_hash.ps1 同步启动器校验哈希。
 # 使用前请先退出 SoloStone 启动器和炉石客户端。
+# 反馈 / 交流群：QQ 群 696678494
 
 param(
     [switch]$Restore,               # 还原为官方原版 DLL（从启动器 payload 取回），并同步哈希
@@ -13,6 +14,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+Write-Host "反馈 / 交流群：QQ 群 696678494"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $repo = $here  # 发布包：DLL 与脚本同目录
 

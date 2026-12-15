@@ -1,5 +1,12 @@
 # 更新日志
 
+## v2.13（适配 SoloStone 0.7.0）
+- 安装脚本增加反馈 / 交流群信息（QQ 群 696678494）
+
+## v2.12（适配 SoloStone 0.7.0）
+- 修复对局结算漏译：Achievements 标题、奖杯 trophy:legend、
+  LegendDeck Snapshot 原始 ID 显示
+
 ## v2.11（适配 SoloStone 0.7.0）
 
 自 v1.1（适配 0.6.0）以来的主要改动：

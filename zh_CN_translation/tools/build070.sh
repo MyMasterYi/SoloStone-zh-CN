@@ -1,13 +1,20 @@
 #!/usr/bin/env bash
 # SoloStone 0.7.0 汉化一键重建：下载官方 DLL -> 工具链 -> 桩 -> 六步流水线 -> verify。
-# 用法：在源码包根目录运行 bash tools070/build070.sh
+# 用法：bash tools070/build070.sh（源码包）或 bash zh_CN_translation/tools/build070.sh（仓库），无需设 SRC_DIR
 #   （或设 SRC_DIR 指向含 zh_CN_translation/ 的目录）
 # 产物：/tmp/official/out/SoloStone.Plugin.dll、SabberStoneCore.dll、/tmp/launcher/SoloStone-zh.exe
 # 之后用 tools070/package070.py <版本号> 打包。
 set -euo pipefail
 
-SRC_DIR="${SRC_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
+# 脚本位置两种布局都支持：源码包 tools070/build070.sh、仓库 zh_CN_translation/tools/build070.sh
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ -z "${SRC_DIR:-}" ]; then
+  if [ -d "$SCRIPT_DIR/../zh_CN_translation" ]; then SRC_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+  elif [ -d "$SCRIPT_DIR/../../zh_CN_translation" ]; then SRC_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+  else echo "找不到 zh_CN_translation/，请设 SRC_DIR 指向含它的目录" >&2; exit 1; fi
+fi
 ZH="$SRC_DIR/zh_CN_translation"
+TOOLS_DIR="$SCRIPT_DIR"
 OFFICIAL_PLUGIN_SHA="AFC1E55089857594E43622F069419BD0DA544AA5BE3EE65F16454BC57FF6E172"
 OFFICIAL_CORE_SHA="1519AD413A7F3AF8755679F6BAD5A0FB5A991E085C5131E0C478F8A604BBF57C"
 OFFICIAL_LAUNCHER_SHA="F73EC30E4C8396D5195F2AD9A1B0A4948F1EC16E37D57449B140200317E726C5"
@@ -41,14 +48,14 @@ fi
 check_sha /tmp/launcher/SoloStone.exe "$OFFICIAL_LAUNCHER_SHA" "官方启动器"
 
 # 2. 轻量 .NET 工具链 + 编译 patch_tool
-bash "$SRC_DIR/tools070/setup-toolchain.sh" "$SRC_DIR"
+bash "$TOOLS_DIR/setup-toolchain.sh" "$SRC_DIR"
 D=/tmp/dotnet-rt/dotnet; P=/tmp/patchtool/patch_tool.dll
 REFS=$(for f in /tmp/nuget/ref/ref/net10.0/*.dll; do printf ' /r:%s' "$f"; done)
 
 # 3. 桩程序集（Cecil 写回解析外部常量类型用，不进发布包）
 for pair in "Assembly-CSharp" "blizzard.bgsclient" "UnityEngine.CoreModule"; do
   $D /tmp/nuget/toolset/tasks/netcore/bincore/csc.dll /nologo /target:library \
-    /out:/tmp/stubs/$pair.dll $REFS "$SRC_DIR/tools070/stubs/$pair.cs"
+    /out:/tmp/stubs/$pair.dll $REFS "$TOOLS_DIR/stubs/$pair.cs"
 done
 
 # 4. 准备规格与数据到流水线约定位置
