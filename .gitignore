@@ -2,7 +2,6 @@ __pycache__/
 *.pyc
 
 # 成品目录与发布 zip 只保留在本地，GitHub 成品统一从 Releases 下载（仓库不再重复存放大文件）
-0.6 汉化版/
 发布包/
 
 zh_CN_translation/data_070.bak.*/
