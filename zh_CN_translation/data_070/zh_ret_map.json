@@ -666,6 +666,24 @@
      "逃离紫罗兰监狱"
     ]
    ]
+  },
+  {
+   "type": "NativeArenaMenu",
+   "method": "ModeRow",
+   "pairs": [
+    [
+     "Regular",
+     "普通竞技场"
+    ],
+    [
+     "Classic",
+     "经典竞技场"
+    ],
+    [
+     "Underground",
+     "地下竞技场"
+    ]
+   ]
   }
  ]
 }

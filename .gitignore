@@ -4,6 +4,10 @@ __pycache__/
 # 成品目录与发布 zip 只保留在本地，GitHub 成品统一从 Releases 下载（仓库不再重复存放大文件）
 发布包/
 
+# 汉化成品/ 是本地解压成品目录，GitHub 仓库不留成品，统一从 Releases 下载
+汉化成品/
+build/
+
 zh_CN_translation/data_070.bak.*/
 
 # test/ 是 0.7 汉化的测试/打包产物，不入库
