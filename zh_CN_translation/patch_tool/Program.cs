@@ -54,6 +54,7 @@ class Program
             if (args[0] == "zhret") return ZhRet(args);
             if (args[0] == "zhcall") return ZhCall(args);
             if (args[0] == "zhmark") return ZhMark(args);
+            if (args[0] == "zhlink") return ZhLink(args);
             if (args[0] == "res") return ReplaceResource(args);
             if (args[0] == "classzh") return ClassZh(args);
             if (args[0] == "zhcap") return ZhCapital(args);
@@ -79,6 +80,7 @@ class Program
         Console.Error.WriteLine("  res    <dll> <out.dll> <resourceName> <file> [refDir...]");
         Console.Error.WriteLine("  zhcall <dll> <out.dll> <spec.json> [refDir...]  在 String.Concat 后插入显示文案替换");
         Console.Error.WriteLine("  zhmark <dll> <out.dll> [refDir...]  水印可选隐藏（标记文件检查，结果静态缓存）");
+        Console.Error.WriteLine("  zhlink <dll> <out.dll>  启动器 freeNotice 的 QQ 群号加可点击链接（patch 之后运行）");
         Console.Error.WriteLine("  classzh <dll> <out.dll> [refDir...]  DeckStatsText.ClassName 职业名中文映射");
         Console.Error.WriteLine("  zhcap  <dll> <out.dll> <capital_zh.json> [refDir...]  RecipeLibrary.Capital 中文映射");
         Console.Error.WriteLine("  verify <official.dll> <patched.dll> [--skip-il]  逐方法 IL 比对（白名单见源码）");
@@ -118,6 +120,7 @@ class Program
     // 白名单：DeckStatsText.ClassName / RecipeLibrary.Capital 整方法放行（classzh/zhcap 重写）；
     // zhret/zhcall 插入的 Replace 链（ldstr,ldstr,callvirt String.Replace）跳过比对；
     // NativeBrandLabel.Draw 的 zhmark 前缀与新增缓存字段放行；
+    // zhlink 的 QQ 群链接插入（仅 LauncherForm ctor 与其 LinkClicked 处理器两个方法）放行；
     // 资源比对名称+内容哈希，数据资源（ResourceMap）与 facts 资源允许内容不同。
     // --skip-il 为快速模式：只比结构计数。
     static int Verify(string[] args)
@@ -201,7 +204,7 @@ class Program
         }
 
         Console.WriteLine(errors == 0
-            ? "VERIFY PASS: 除白名单改动（字符串/数据资源/ClassName/Capital/Replace 链/水印检查）外与官方一致"
+            ? "VERIFY PASS: 除白名单改动（字符串/数据资源/ClassName/Capital/Replace 链/水印检查/QQ 群链接）外与官方一致"
             : $"VERIFY FAIL: {errors} 处不一致");
         return errors == 0 ? 0 : 1;
     }
@@ -220,6 +223,55 @@ class Program
                     && ins[i].Operand is Instruction tgt && tgt == ins[i + 2])
                 {
                     for (int j = 0; j <= i + 1; j++) drop.Add(ins[j]);
+                    break;
+                }
+            }
+        }
+        // zhlink：仅限启动器两个目标方法的 QQ 群链接插入序列，形态严格匹配才过滤。
+        // ctor 里 set_LinkArea 之后插入的 Links.Add(起始, 9, QQ 链接)（栈净零）：
+        //   dup; callvirt LinkLabel::get_Links; ldc.i4 <群号起始>; ldc.i4 9; ldstr <QQ 链接>;
+        //   callvirt LinkLabel/LinkCollection::Add; pop
+        if (m.FullName == "System.Void SoloStone.LauncherForm::.ctor(SoloStone.WindowsLauncherOps,System.Boolean)")
+        {
+            for (int i = 0; i + 6 < ins.Count; i++)
+            {
+                if (ins[i].OpCode.Code == Code.Dup
+                    && ins[i + 1].OpCode.Code == Code.Callvirt
+                    && ins[i + 1].Operand is MethodReference gl && gl.Name == "get_Links"
+                    && gl.DeclaringType.FullName == "System.Windows.Forms.LinkLabel"
+                    && ins[i + 2].Operand is int linkStart && linkStart > 0
+                    && ins[i + 3].Operand is int linkLen && linkLen == 9
+                    && ins[i + 4].OpCode.Code == Code.Ldstr
+                    && (string)ins[i + 4].Operand == "https://qm.qq.com/q/5mVJo15FuM"
+                    && ins[i + 5].OpCode.Code == Code.Callvirt
+                    && ins[i + 5].Operand is MethodReference add && add.Name == "Add"
+                    && add.DeclaringType.FullName == "System.Windows.Forms.LinkLabel/LinkCollection"
+                    && ins[i + 6].OpCode.Code == Code.Pop)
+                {
+                    for (int j = i; j <= i + 6; j++) drop.Add(ins[j]);
+                    break;
+                }
+            }
+        }
+        // LinkClicked 处理器开头插入的 LinkData 分发（原 ldstr GitHub 链接保留为 kept）：
+        //   ldarg.2; callvirt get_Link; callvirt get_LinkData; dup; brtrue; pop; <ldstr GitHub>; castclass string
+        if (m.FullName == "System.Void SoloStone.LauncherForm::<.ctor>b__58_1(System.Object,System.Windows.Forms.LinkLabelLinkClickedEventArgs)")
+        {
+            for (int i = 0; i + 7 < ins.Count; i++)
+            {
+                if (ins[i].OpCode.Code == Code.Ldarg_2
+                    && ins[i + 1].OpCode.Code == Code.Callvirt
+                    && ins[i + 1].Operand is MethodReference g1 && g1.Name == "get_Link"
+                    && ins[i + 2].OpCode.Code == Code.Callvirt
+                    && ins[i + 2].Operand is MethodReference g2 && g2.Name == "get_LinkData"
+                    && ins[i + 3].OpCode.Code == Code.Dup
+                    && ins[i + 4].OpCode.Code == Code.Brtrue
+                    && ins[i + 5].OpCode.Code == Code.Pop
+                    && ins[i + 6].OpCode.Code == Code.Ldstr
+                    && ins[i + 7].OpCode.Code == Code.Castclass
+                    && ins[i + 7].Operand is TypeReference ct && ct.FullName == "System.String")
+                {
+                    foreach (var j in new[] { i, i + 1, i + 2, i + 3, i + 4, i + 5, i + 7 }) drop.Add(ins[j]);
                     break;
                 }
             }
@@ -288,12 +340,18 @@ class Program
         if (ha.Count != hb.Count) { err($"异常块数 {x.FullName}: {ha.Count} vs {hb.Count}"); return; }
         for (int i = 0; i < ha.Count; i++)
         {
+            // EH 边界落在被过滤的插入链上时（如 zhlink 把 try 起点前移到分发前缀），
+            // 归一化到其后第一条保留指令再比对
+            int IdxOf(Instruction ins, Dictionary<Instruction, int> idx)
+            {
+                for (var c = ins; c != null; c = c.Next)
+                    if (idx.TryGetValue(c, out var v)) return v;
+                return -1;
+            }
             string Key(ExceptionHandler h, Dictionary<Instruction, int> idx) =>
                 h.HandlerType + "|" + (h.CatchType?.FullName ?? "") + "|"
-                + (h.TryStart != null && idx.TryGetValue(h.TryStart, out var a1) ? a1 : -1) + ","
-                + (h.TryEnd != null && idx.TryGetValue(h.TryEnd, out var a2) ? a2 : -1) + ","
-                + (h.HandlerStart != null && idx.TryGetValue(h.HandlerStart, out var a3) ? a3 : -1) + ","
-                + (h.HandlerEnd != null && idx.TryGetValue(h.HandlerEnd, out var a4) ? a4 : -1);
+                + IdxOf(h.TryStart, idx) + "," + IdxOf(h.TryEnd, idx) + ","
+                + IdxOf(h.HandlerStart, idx) + "," + IdxOf(h.HandlerEnd, idx);
             if (Key(ha[i], ia) != Key(hb[i], ib)) err($"异常块 {x.FullName} #{i}");
         }
     }
@@ -397,6 +455,12 @@ class Program
         ["SoloStone.Npc.notables-v1.json"] = "npc/notables-v1.json",
         ["SoloStone.Npc.classic-decks-v1.json"] = "npc/classic-decks-v1.json",
         ["SoloStone.Npc.wild-decks-v1.json"] = "npc/wild-decks-v1.json",
+        ["SoloStone.Runs.dalaran-heist-v1.json"] = "runs/dalaran-heist-v1.json",
+        ["SoloStone.Runs.tombs-of-terror-v1.json"] = "runs/tombs-of-terror-v1.json",
+        ["SoloStone.Runs.loe-revival-v1.json"] = "runs/loe-revival-v1.json",
+        ["SoloStone.Coop.nefarian-rises-v1.json"] = "runs/nefarian-rises-v1.json",
+        ["SoloStone.Tombs.loot-bundles.json"] = "runs/tombs-loot-bundles.json",
+        ["SoloStone.Tombs.boss-decks.json"] = "runs/tombs-boss-decks.json",
     };
 
     // zhret <dll> <out.dll> <spec.json> [refDir...]
@@ -671,6 +735,139 @@ class Program
         if (!string.IsNullOrEmpty(outDir)) Directory.CreateDirectory(outDir);
         asm.Write(outDll);
         Console.WriteLine($"zhmark: NativeBrandLabel.Draw 已加标记文件检查（静态缓存+try/catch） -> {outDll}");
+        return 0;
+    }
+
+
+    // zhlink <dll> <out.dll>
+    // 启动器底部 freeNotice 说明句末的 QQ 群号 696678494 做成可点击链接
+    // （https://qm.qq.com/q/5mVJo15FuM），作者 GitHub 链接保持原样。
+    // 必须在 patch（launcher_zh.json 字符串替换）之后运行：群号起始索引从
+    // 程序集里实际的 freeNotice 文本计算并断言，译文改动不会让链接错位。
+    // 机制：ctor 里 set_LinkArea 之后（栈顶为 freeNotice）插入
+    //   dup; get_Links; ldc <起始>; ldc 9; ldstr <QQ 链接>; Links.Add; pop
+    // 给 LinkLabel 加第二个 Link（LinkData=QQ 链接）；LinkClicked 处理器开头
+    // 插入 LinkData 分发：有 LinkData 开它（QQ），无则走原 GitHub 逻辑。
+    // 处理器原 try/catch（Process.Start 失败弹提示）保持不变；try 起点前移到
+    // 分发前缀首条，使分发与 castclass 都在 try 内——从 try 外 brtrue 跳进
+    // try 中部是非法 IL，JIT 抛 InvalidProgramException（v3.0.2 实机已踩）。
+    static int ZhLink(string[] args)
+    {
+        if (args.Length < 3) { Usage(); return 2; }
+        string src = args[1], outDll = args[2];
+        const string qqNumber = "696678494";
+        const string qqUrl = "https://qm.qq.com/q/5mVJo15FuM";
+        const string githubUrl = "https://github.com/KeyStarr/SoloStone";
+        var asm = AssemblyDefinition.ReadAssembly(src, new ReaderParameters { InMemory = true });
+        var module = asm.MainModule;
+        var type = module.GetType("SoloStone.LauncherForm")
+            ?? throw new InvalidOperationException("zhlink: SoloStone.LauncherForm not found");
+        var ctor = type.Methods.FirstOrDefault(m => m.Name == ".ctor" && m.HasBody
+                && m.Body.Instructions.Any(i => i.Operand is MethodReference mr && mr.Name == "set_LinkArea"))
+            ?? throw new InvalidOperationException("zhlink: 含 set_LinkArea 的 LauncherForm ctor not found");
+        var handler = type.Methods.FirstOrDefault(m => m.Name == "<.ctor>b__58_1" && m.HasBody)
+            ?? throw new InvalidOperationException("zhlink: LinkClicked 处理器 <.ctor>b__58_1 not found");
+
+        // 防重复应用：QQ 链接已存在说明 zhlink 跑过一遍
+        foreach (var m in new[] { ctor, handler })
+            if (m.Body.Instructions.Any(i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == qqUrl))
+                throw new InvalidOperationException("zhlink: QQ 链接已存在，拒绝重复应用: " + m.FullName);
+
+        // 从实际 freeNotice 文本计算群号位置并断言形态
+        var noticeIns = ctor.Body.Instructions
+            .Where(i => i.OpCode.Code == Code.Ldstr && i.Operand is string s && s.Contains(qqNumber)).ToList();
+        if (noticeIns.Count != 1)
+            throw new InvalidOperationException($"zhlink: 含群号的 ldstr 应恰有 1 条，实际 {noticeIns.Count}");
+        string notice = (string)noticeIns[0].Operand;
+        int start = notice.IndexOf(qqNumber, StringComparison.Ordinal);
+        if (start <= 0 || notice.LastIndexOf(qqNumber, StringComparison.Ordinal) != start
+            || notice.Substring(start, qqNumber.Length) != qqNumber
+            || !notice.EndsWith(qqNumber + "。", StringComparison.Ordinal)
+            || notice.IndexOf("GitHub", StringComparison.Ordinal) < 0
+            || notice.IndexOf("GitHub", StringComparison.Ordinal) > start)
+            throw new InvalidOperationException("zhlink: freeNotice 文本形态不符预期: " + notice);
+
+        // set_LinkArea 恰一处，其后紧跟 stfld freeNotice（插入点栈顶为 freeNotice）
+        var linkAreaCalls = ctor.Body.Instructions
+            .Where(i => i.Operand is MethodReference mr && mr.Name == "set_LinkArea").ToList();
+        if (linkAreaCalls.Count != 1)
+            throw new InvalidOperationException($"zhlink: set_LinkArea 应恰有 1 处，实际 {linkAreaCalls.Count}");
+        var setLinkArea = linkAreaCalls[0];
+        var afterSet = setLinkArea.Next;
+        if (afterSet == null || afterSet.OpCode.Code != Code.Stfld
+            || !(afterSet.Operand is FieldReference fr) || fr.Name != "freeNotice")
+            throw new InvalidOperationException("zhlink: set_LinkArea 后不是 stfld freeNotice，形态已变，拒绝插入");
+        AssertInsertable(ctor, new[] { setLinkArea }, "zhlink");
+
+        // 处理器形态断言：ldstr GitHub; newobj ProcessStartInfo，且 ldstr 是 try 起点
+        var first = handler.Body.Instructions[0];
+        if (first.OpCode.Code != Code.Ldstr || (string)first.Operand != githubUrl
+            || first.Next == null || first.Next.OpCode.Code != Code.Newobj
+            || !(first.Next.Operand is MethodReference psi) || psi.DeclaringType.FullName != "System.Diagnostics.ProcessStartInfo")
+            throw new InvalidOperationException("zhlink: LinkClicked 处理器形态已变，拒绝插入");
+        if (!handler.Body.HasExceptionHandlers
+            || !handler.Body.ExceptionHandlers.Any(h => h.TryStart == first))
+            throw new InvalidOperationException("zhlink: 处理器 try 起点不是首条 ldstr，拒绝插入");
+        if (handler.IsStatic)
+            throw new InvalidOperationException("zhlink: 处理器是静态方法，ldarg.2 前提不成立，拒绝插入");
+        if (handler.Parameters.Count != 2
+            || handler.Parameters[1].ParameterType.FullName != "System.Windows.Forms.LinkLabelLinkClickedEventArgs")
+            throw new InvalidOperationException("zhlink: 处理器参数形态已变，拒绝插入");
+
+        // 类型引用沿用现有 set_LinkArea 引用的作用域，不新增程序集引用
+        var linkLabelType = ((MethodReference)setLinkArea.Operand).DeclaringType;
+        var scope = linkLabelType.Scope;
+        var linkType = new TypeReference("", "Link", module, scope) { DeclaringType = linkLabelType };
+        var linkCollectionType = new TypeReference("", "LinkCollection", module, scope) { DeclaringType = linkLabelType };
+        var getLinks = new MethodReference("get_Links", linkCollectionType, linkLabelType) { HasThis = true };
+        var linksAdd = new MethodReference("Add", linkType, linkCollectionType) { HasThis = true };
+        linksAdd.Parameters.Add(new ParameterDefinition(module.TypeSystem.Int32));
+        linksAdd.Parameters.Add(new ParameterDefinition(module.TypeSystem.Int32));
+        linksAdd.Parameters.Add(new ParameterDefinition(module.TypeSystem.Object));
+        var getLink = new MethodReference("get_Link", linkType, handler.Parameters[1].ParameterType) { HasThis = true };
+        var getLinkData = new MethodReference("get_LinkData", module.TypeSystem.Object, linkType) { HasThis = true };
+
+        // ctor：set_LinkArea 后插入 Links.Add(start, 9, qqUrl)，栈净零
+        ExpandShortBranches(ctor);
+        var il = ctor.Body.GetILProcessor();
+        var seq = new[]
+        {
+            Instruction.Create(OpCodes.Dup),
+            Instruction.Create(OpCodes.Callvirt, getLinks),
+            Instruction.Create(OpCodes.Ldc_I4, start),
+            Instruction.Create(OpCodes.Ldc_I4, qqNumber.Length),
+            Instruction.Create(OpCodes.Ldstr, qqUrl),
+            Instruction.Create(OpCodes.Callvirt, linksAdd),
+            Instruction.Create(OpCodes.Pop),
+        };
+        var anchor = setLinkArea;
+        foreach (var ins in seq) { il.InsertAfter(anchor, ins); anchor = ins; }
+        ctor.Body.MaxStackSize += 6;
+
+        // 处理器：try 外插入 LinkData 分发，ldstr GitHub 后 castclass 统一成 string
+        ExpandShortBranches(handler);
+        var hil = handler.Body.GetILProcessor();
+        var cast = Instruction.Create(OpCodes.Castclass, module.TypeSystem.String);
+        var prefix = new[]
+        {
+            Instruction.Create(OpCodes.Ldarg_2),
+            Instruction.Create(OpCodes.Callvirt, getLink),
+            Instruction.Create(OpCodes.Callvirt, getLinkData),
+            Instruction.Create(OpCodes.Dup),
+            Instruction.Create(OpCodes.Brtrue, cast),
+            Instruction.Create(OpCodes.Pop),
+        };
+        foreach (var ins in prefix) hil.InsertBefore(first, ins);
+        hil.InsertAfter(first, cast);
+        // try 起点前移到分发前缀：分支目标 cast 在 try 内，分支源也必须在 try 内
+        foreach (var eh in handler.Body.ExceptionHandlers)
+            if (eh.TryStart == first) eh.TryStart = prefix[0];
+        handler.Body.MaxStackSize += 2;
+
+        string outDir = Path.GetDirectoryName(Path.GetFullPath(outDll));
+        if (!string.IsNullOrEmpty(outDir)) Directory.CreateDirectory(outDir);
+        asm.Write(outDll);
+        Console.WriteLine($"zhlink: freeNotice 群号链接已加（起始 {start}，长度 {qqNumber.Length}，{qqUrl}），GitHub 链接保留 -> {outDll}");
         return 0;
     }
 

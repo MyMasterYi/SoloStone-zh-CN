@@ -8,13 +8,16 @@ __pycache__/
 汉化成品/
 build/
 
-zh_CN_translation/data_070.bak.*/
+zh_CN_translation/data_*.bak.*/
 
 # test/ 是 0.7 汉化的测试/打包产物，不入库
 test/
 
 # upstream/ 是上游 KeyStarr/SoloStone 的独立 clone，仅作参考，不纳入本仓库
 upstream/
+
+# HDT适配/ 是本地实验目录，暂不入库（沿用 炉石传说盒子适配/ 作为正式适配说明）
+HDT适配/
 
 # 截图、版本归档、中间产物与 WorkBuddy 本地数据不入库（体积大 / 非发布内容）
 截图-*/
