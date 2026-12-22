@@ -1,5 +1,5 @@
 ﻿# -*- coding: utf-8 -*-
-# SoloStone 0.8.0 中文补丁一键部署（PowerShell 5.1，无需 Python）
+# SoloStone 0.8.1 中文补丁一键部署（PowerShell 5.1，无需 Python）
 # 汉化涉及三个文件：
 #   SoloStone.Plugin.dll    界面文案
 #   SabberStoneCore.dll     卡牌库（卡名等）
@@ -35,8 +35,8 @@ $zhPluginHash = "EB6D6ABB6FBEFAD1BE86B12F17DCA1944AB3EA6CE7DA915BB3DFC212AD976BC
 $zhCoreHash = "50E00E76928F7C97F29F4FBDB8772DFAD741336F49005484C3F4D557C06D3223"
 $zhHash = @{ plugin = $zhPluginHash; SabberStoneCore = $zhCoreHash }
 
-# 允许直接升级的旧中文版哈希（仅限适配 SoloStone 0.8.0 的旧汉化版；
-# 0.7.0 汉化版不在列表内，先把 SoloStone 更新到 0.8.0 再运行本补丁）。
+# 允许直接升级的旧中文版哈希（适配 SoloStone 0.8.0/0.8.1 的旧汉化版全历史，
+# 按文件分别收集；更早版本不在列表内，先把 SoloStone 更新到 0.8.1 再运行本补丁）。
 $allowedOldPluginHashes = @()
 $allowedOldCoreHashes = @()
 
@@ -83,7 +83,7 @@ function Install-Launcher {
     $oldHash = (Get-FileHash -LiteralPath $dst -Algorithm SHA256).Hash.ToUpper()
     if ($oldHash -eq $launcherZhHash) { Write-Host "启动器已是中文版，跳过替换。"; if (-not $DryRun) { Clear-DownloadMark -Paths @($dst) }; return $null }
     if (($oldHash -ne $launcherOfficialHash) -and ($launcherPrevZhHashes -notcontains $oldHash)) {
-        Write-Host "当前启动器不是 0.8.0 官方版（哈希 $oldHash），跳过启动器汉化以免装错版本。" -ForegroundColor Yellow
+        Write-Host "当前启动器不是 0.8.1 官方版（哈希 $oldHash），跳过启动器汉化以免装错版本。" -ForegroundColor Yellow
         return $null
     }
     if ($DryRun) { Write-Host "[--DryRun] 将汉化启动器: $dst"; return $null }
@@ -111,7 +111,7 @@ function Restore-Launcher {
         Where-Object { (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToUpper() -eq $launcherOfficialHash } |
         Select-Object -First 1
     if (-not $bak) {
-        Write-Host "找不到官方启动器备份，无法还原启动器；重装 SoloStone 0.8.0 可恢复英文启动器。" -ForegroundColor Yellow
+        Write-Host "找不到官方启动器备份，无法还原启动器；重装 SoloStone 0.8.1 可恢复英文启动器。" -ForegroundColor Yellow
         return
     }
     if ($DryRun) { Write-Host "[--DryRun] 将还原启动器: $($bak.FullName) -> $dst"; return }
@@ -185,7 +185,7 @@ function Restore-Official {
         $hash = (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToUpper()
         $expect = $officialHash[$f.Key]
         if ($hash -ne $expect) {
-            throw "payload 里的 $($f.Key) 哈希不是官方 0.8.0 原版（$hash），拒绝还原。请重新安装 SoloStone 0.8.0 后再试。"
+            throw "payload 里的 $($f.Key) 哈希不是官方 0.8.1 原版（$hash），拒绝还原。请重新安装 SoloStone 0.8.1 后再试。"
         }
         $dst = Join-Path $clientPath $f.Rel
         if (-not (Test-Path -LiteralPath $dst)) { throw "游戏目录下找不到: $dst" }
@@ -259,7 +259,7 @@ function Restore-Official {
         throw ("还原后哈希校验失败：" + ($mismatch -join "；"))
     }
     Write-Host ""
-    Write-Host "完成。已还原为 SoloStone 0.8.0 官方原版（英文界面）。" -ForegroundColor Green
+    Write-Host "完成。已还原为 SoloStone 0.8.1 官方原版（英文界面）。" -ForegroundColor Green
     Write-Host "中文 DLL 已备份为 .bak.zh.$stamp；想装回中文，双击一键汉化.bat 选 1 即可。"
 }
 
@@ -267,7 +267,7 @@ function Get-InstallInfo {
     $local = $env:LOCALAPPDATA
     if (-not $local) { throw "找不到 %LOCALAPPDATA%" }
     $inst = Join-Path $local "SoloStone\install.json"
-    if (-not (Test-Path -LiteralPath $inst)) { throw "找不到 $inst，请先安装 SoloStone 0.8.0" }
+    if (-not (Test-Path -LiteralPath $inst)) { throw "找不到 $inst，请先安装 SoloStone 0.8.1" }
     $data = Get-Content -LiteralPath $inst -Raw -Encoding UTF8 | ConvertFrom-Json
     if (-not $data.clientPath) { throw "install.json 里没有 clientPath 字段" }
     return @($inst, $data.clientPath)
@@ -302,7 +302,7 @@ try {
     foreach ($p in $plan) {
         $allowedOld = if ($p.Key -eq "plugin") { $allowedOldPluginHashes } else { $allowedOldCoreHashes }
         if ($p.OldHash -ne $officialHash[$p.Key] -and $p.OldHash -ne $zhHash[$p.Key] -and ($allowedOld -notcontains $p.OldHash)) {
-            throw "当前 $($p.Key) 不是 SoloStone 0.8.0 官方版也不是本中文版（哈希 $($p.OldHash)）。本补丁只适配 0.8.0，已中止以免装错版本。请先把 SoloStone 更新到 0.8.0 再运行。"
+            throw "当前 $($p.Key) 不是 SoloStone 0.8.1 官方版也不是本中文版（哈希 $($p.OldHash)）。本补丁只适配 0.8.1，已中止以免装错版本。请先把 SoloStone 更新到 0.8.1 再运行。"
         }
         if ($p.NewHash -ne $zhHash[$p.Key]) {
             throw "补丁包里的 $($p.Key) 哈希与预期中文版不一致（$($p.NewHash)），文件可能损坏，已中止。"

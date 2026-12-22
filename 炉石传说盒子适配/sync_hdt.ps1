@@ -79,7 +79,7 @@ try {
     $installJson = Join-Path $soloDir "install.json"
     $payloadJson = Join-Path $soloDir "app\payload.json"
     $payloadCfg = Join-Path $soloDir "app\payload\client.config"
-    if (-not (Test-Path -LiteralPath $installJson)) { throw "找不到 $installJson，请先安装 SoloStone 0.8.0" }
+    if (-not (Test-Path -LiteralPath $installJson)) { throw "找不到 $installJson，请先安装 SoloStone 0.8.1" }
 
     $data = Get-Content -LiteralPath $installJson -Raw -Encoding UTF8 | ConvertFrom-Json
     if (-not $data.clientPath) { throw "install.json 里没有 clientPath" }

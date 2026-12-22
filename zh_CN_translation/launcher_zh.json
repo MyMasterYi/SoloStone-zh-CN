@@ -1,5 +1,5 @@
 {
- "note": "0.8.0 启动器汉化规格: methodReplacements 键为 launcher-0.8.0 dump 的 methods 下标",
+ "note": "0.8.1 启动器汉化规格: methodReplacements 键为 launcher dump 的 methods 下标（0.8.1 启动器字符串与 0.8.0 一致）",
  "methodReplacements": {
   "16": {
    "0": "此 SoloStone 版本缺少客户端绑定列表。",

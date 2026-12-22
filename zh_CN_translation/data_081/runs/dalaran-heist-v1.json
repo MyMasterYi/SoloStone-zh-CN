@@ -17,7 +17,9 @@
   "heroicScenario": 3328,
   "heroicServerKey": 344,
   "heroicClientKey": 345,
-  "board": 68
+  "board": 68,
+  "bossCardBack": 168,
+  "heroicBossCardBack": 169
  },
  "playerHealth": {
   "base": 15,

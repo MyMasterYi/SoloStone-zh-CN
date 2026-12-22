@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""打包 SoloStone 0.8.0 中文补丁发布包 + 源码包。
+"""打包 SoloStone 0.8.1 中文补丁发布包 + 源码包。
 
-用法: python3 package080.py <版本号> [--force]   # 如 v3.0
-输入: 仓库暂存树(本脚本上两级) + /tmp/s080/out/ 三个中文文件(或 /tmp/official/out + /tmp/launcher/SoloStone-zh.exe)
-哈希自动注入 install_zh.ps1; prev 允许列表只取同 upstream(0.8.0)最近 3 个不同哈希,
+用法: python3 package081.py <版本号> [--force]   # 如 v3.0
+输入: 仓库暂存树(本脚本上两级) + /tmp/s081/out/ 三个中文文件(或 /tmp/official/out + /tmp/launcher081/SoloStone-zh.exe)
+哈希自动注入 install_zh.ps1; prev 允许列表按文件收集 0.8.0/0.8.1 全部历史哈希（Plugin/Core/启动器各自去重）,
 且排除同版本号条目(防重打污染)。打包后自检脚本哈希与 SHA256SUMS 全覆盖。
 """
 import hashlib, json, os, re, shutil, sys, zipfile
@@ -11,13 +11,13 @@ import hashlib, json, os, re, shutil, sys, zipfile
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 FILES = os.path.dirname(REPO)
 ZH = os.path.join(REPO, 'zh_CN_translation')
-STAGE = '/tmp/s080/stage080'
+STAGE = '/tmp/s081/stage081'
 HISTORY_PATH = os.path.join(ZH, 'tools', 'hash_history.json')
-UPSTREAM = '0.8.0'
+UPSTREAM = '0.8.1'
 OFFICIAL = {
-    'plugin': '47EF44203809D6221A2179E79B91288E1B827F8DFD9320E35E1F5E269B19F1EC',
-    'core': '13DD6CB4BF5FA8EB55E3CE6F8DE371F96C87F7947B2C8C4368217BDEAA154185',
-    'launcher': 'BB5F75A04341EF4ACFE481BFFE33A4445A49A34D983333BBDC80A4F598391D38',
+    'plugin': '64390D7ABA3DFDBD6EF84E2FA726C27DAE5BB20C8102080EFE9FA408763403F0',
+    'core': '117FD9204352B26F86E048463E18A49EA3C306355A0E3486BA9A0616337FD521',
+    'launcher': '08725EB1BBF028169F859D057316327EADDC866231597379E0E3AB57B96C2B48',
 }
 
 def sha256(path):
@@ -30,17 +30,12 @@ def sha256(path):
 def sha256_bytes(data):
     return hashlib.sha256(data).hexdigest().upper()
 
-def prev_hashes(history, version, current_plugin, n=3):
-    out, seen = [], {current_plugin}
-    for v in reversed(history['versions']):
-        if v.get('upstream') != UPSTREAM or v['version'] == version:
-            continue
-        if v['plugin'] in seen:
-            continue
-        seen.add(v['plugin']); out.append(v)
-        if len(out) == n:
-            break
-    return out
+PREV_UPSTREAMS = ('0.8.1', '0.8.0')
+def prev_versions(history, version):
+    # 按文件全历史收集：返回 0.8.0/0.8.1 全部旧版条目（新到旧），
+    # 各文件哈希在 inject_hashes 里分别去重，避免某文件未变的版本被漏掉。
+    return [v for v in reversed(history['versions'])
+            if v.get('upstream') in PREV_UPSTREAMS and v['version'] != version]
 
 def inject_hashes(text, plugin, core, launcher, prevs, history=None, version=None):
     def sub(pattern, repl, t, label):
@@ -63,29 +58,20 @@ def inject_hashes(text, plugin, core, launcher, prevs, history=None, version=Non
     t = scalar('zhPluginHash', plugin, t)
     t = scalar('zhCoreHash', core, t)
     t = scalar('launcherZhHash', launcher, t)
-    t = hash_array('allowedOldPluginHashes', [v['plugin'] for v in prevs], t)
-    prev_cores = []
-    for v in prevs:
-        if v['core'] != core and v['core'] not in prev_cores:
-            prev_cores.append(v['core'])
-    t = hash_array('allowedOldCoreHashes', prev_cores, t)
-    prev_launchers = []
-    launcher_src = prevs
-    if history is not None:
-        # 启动器旧版列表按全部同 upstream 历史收集，不受 Plugin 哈希去重影响
-        # （如 v3.0.1/v3.0.2 Plugin 相同但启动器不同，漏掉会让旧版升级时跳过启动器）
-        launcher_src = [v for v in reversed(history['versions'])
-                        if v.get('upstream') == UPSTREAM and v['version'] != version]
-    for v in launcher_src:
-        lh = v.get('launcher')
-        if lh and lh != launcher and lh not in prev_launchers:
-            prev_launchers.append(lh)
-    prev_launchers = prev_launchers[:5]
-    t = hash_array('launcherPrevZhHashes', prev_launchers, t)
+    def collect(key, current):
+        out = []
+        for v in prevs:
+            h = v.get(key)
+            if h and h != current and h not in out:
+                out.append(h)
+        return out
+    t = hash_array('allowedOldPluginHashes', collect('plugin', plugin), t)
+    t = hash_array('allowedOldCoreHashes', collect('core', core), t)
+    t = hash_array('launcherPrevZhHashes', collect('launcher', launcher), t)
     return t
 
 def spec_stats():
-    spec = json.load(open(os.path.join(ZH, 'patch_spec_080.json'), encoding='utf-8'))
+    spec = json.load(open(os.path.join(ZH, 'patch_spec_081.json'), encoding='utf-8'))
     method = sum(len(v) for v in spec['methodReplacements'].values())
     launcher = json.load(open(os.path.join(ZH, 'launcher_zh.json'), encoding='utf-8'))
     launcher_n = sum(len(v) for v in launcher['methodReplacements'].values())
@@ -99,7 +85,7 @@ def recent_changelog(n=3):
 
 def make_readme(version, plugin_hash, core_hash, launcher_hash):
     method_n, global_n, launcher_n = spec_stats()
-    return rf"""# SoloStone 0.8.0 简体中文补丁 {version}
+    return rf"""# SoloStone 0.8.1 简体中文补丁 {version}
 
 自包含发布包：解压到**任意位置**后双击 `一键汉化.bat` 即可，不需要 Python、不需要仓库其它文件。
 完整更新日志见 `CHANGELOG.md`。
@@ -113,8 +99,9 @@ def make_readme(version, plugin_hash, core_hash, launcher_hash):
 
 ## 安装
 
-1. 先把 SoloStone 更新到 **0.8.0**（本补丁只适配 0.8.0；脚本会校验版本，装错版本会直接中止）。
-   从 0.7.0 更新：正常启动 SoloStone，启动器会自动更新并备份存档，不要用 Setup 安装器覆盖旧目录。
+1. 先把 SoloStone 更新到 **0.8.1**（本补丁只适配 0.8.1；脚本会校验版本，装错版本会直接中止）。
+   从 0.8.0 更新：正常启动 SoloStone，启动器会自动更新并备份存档（存档仍为 V29），不要用 Setup 安装器覆盖旧目录。
+   已装 v3.0–v3.1 汉化的也可直接运行本补丁升级；旧版汉化装到 0.8.1 会被脚本中止提示。
 2. 退出 SoloStone 启动器和炉石客户端。
 3. 双击 `一键汉化.bat`，直接回车选 **1 安装**：自动定位游戏目录、备份现有 DLL、替换两个中文 DLL、同步校验哈希（4 处字段），并自动汉化启动器 `SoloStone.exe`（定位 `%LOCALAPPDATA%\SoloStone\app\SoloStone.exe`，备份官方原版后替换；启动器自更新后会被官方英文版覆盖，重跑本补丁即可）。
    安装脚本还会清除替换文件的下载标记，启动时不会被 Defender
@@ -127,12 +114,11 @@ def make_readme(version, plugin_hash, core_hash, launcher_hash):
 
 ⚠️ 两个 DLL 必须成对替换：只换界面 DLL 的话，记牌器 / 套牌统计里的卡名仍是英文。
 
-⚠️ 从 0.7.0 更新到 0.8.0 时启动器会备份存档；在 0.8.0 打开存档会把存档升级到 V29，
-若之后想回 0.7.0 使用该存档，需恢复更新前备份。
+⚠️ 存档格式与 0.8.0 同为 V29，升级不改存档；启动器更新前仍会先备份。
 
 ## 还原
 
-双击 `一键汉化.bat` 选 **2**：从启动器 payload 取回官方 0.8.0 原版 DLL（校验 SHA-256），
+双击 `一键汉化.bat` 选 **2**：从启动器 payload 取回官方 0.8.1 原版 DLL（校验 SHA-256），
 当前中文 DLL 备份为 `*.bak.zh.<时间戳>`，同步哈希，并一并还原中文启动器为官方原版。
 
 ## 可选：炉石传说盒子适配
@@ -145,9 +131,9 @@ def make_readme(version, plugin_hash, core_hash, launcher_hash):
 
 ## 本版内容
 
-- 适配 SoloStone Alpha 0.8.0（达拉然大劫案、奥丹姆奇兵、探险者协会复活乱斗、
-  奈法利安双人合作、狂野扩充至 14 个扩展包）
-- 界面字符串 {method_n} 处方法级替换 + {global_n} 条全局替换；11 个嵌入数据资源
+- 适配 SoloStone Alpha 0.8.1（合作模式手牌重叠修复、达拉然英雄技能解锁、
+  商店补齐 52 个英雄皮肤；含 0.8.0 全部汉化内容）
+- 界面字符串 {method_n} 处方法级替换 + {global_n} 条全局替换；13 个嵌入数据资源
 - 启动器汉化：SoloStone.exe 界面与报错文案 {launcher_n} 处替换，底部说明的 QQ 群号可点击跳转
 - 数据：141 套配方（名称/说明/起手指南）、598 个商店商品描述、
   71 套狂野 NPC 卡组名、新冒险章节名
@@ -164,23 +150,23 @@ def make_readme(version, plugin_hash, core_hash, launcher_hash):
 - SoloStone.Plugin.dll（中文版）: `{plugin_hash}`
 - SabberStoneCore.dll（中文版）: `{core_hash}`
 - SoloStone.exe（中文启动器）: `{launcher_hash}`
-- SoloStone.exe（官方 0.8.0）: `{OFFICIAL['launcher']}`
-- SoloStone.Plugin.dll（官方 0.8.0）: `{OFFICIAL['plugin']}`
-- SabberStoneCore.dll（官方 0.8.0）: `{OFFICIAL['core']}`
+- SoloStone.exe（官方 0.8.1）: `{OFFICIAL['launcher']}`
+- SoloStone.Plugin.dll（官方 0.8.1）: `{OFFICIAL['plugin']}`
+- SabberStoneCore.dll（官方 0.8.1）: `{OFFICIAL['core']}`
 
 包内全部文件的哈希见 `SHA256SUMS.txt`。
 """
 
 def make_rebuild_readme(version):
-    return rf"""# SoloStone 0.8.0 汉化源码包 {version} — 重建说明
+    return rf"""# SoloStone 0.8.1 汉化源码包 {version} — 重建说明
 
 ## 官方文件来源（只提取，不运行官方程序）
 
-- Plugin / Core：上游 Release 的 `SoloStone-linux-0.8.0.tar.gz` 内
-  `SoloStone-linux-0.8.0/payload/BepInEx/plugins/` 两个 DLL
-  <https://github.com/KeyStarr/SoloStone/releases/download/v0.8.0/SoloStone-linux-0.8.0.tar.gz>
-- 启动器：`SoloStone-0.8.0.zip` 根目录 `SoloStone.exe`
-  <https://github.com/KeyStarr/SoloStone/releases/download/v0.8.0/SoloStone-0.8.0.zip>
+- Plugin / Core：上游 Release 的 `SoloStone-linux-0.8.1.tar.gz` 内
+  `SoloStone-linux-0.8.1/payload/BepInEx/plugins/` 两个 DLL
+  <https://github.com/KeyStarr/SoloStone/releases/download/v0.8.1/SoloStone-linux-0.8.1.tar.gz>
+- 启动器：`SoloStone-0.8.1.zip` 根目录 `SoloStone.exe`
+  <https://github.com/KeyStarr/SoloStone/releases/download/v0.8.1/SoloStone-0.8.1.zip>
 
 期望 SHA-256（不一致说明上游换包或下载损坏，不要继续）：
 
@@ -193,32 +179,32 @@ def make_rebuild_readme(version):
 在源码包根目录运行：
 
 ```bash
-bash tools080/build080.sh
+bash tools081/build081.sh
 ```
 
 它依次：下载并校验官方文件 → 轻量 .NET 工具链（`setup-toolchain.sh`）→ 编译
-`zh_CN_translation/patch_tool/Program.cs` → 编译 `tools080/stubs/` 三个桩程序集
+`zh_CN_translation/patch_tool/Program.cs` → 编译 `tools081/stubs/` 三个桩程序集
 （Cecil 写回解析外部常量类型用，不进发布包）→ Plugin 六步流水线
 patch → classzh → zhcap → zhret → zhcall → zhmark → Core 替换 facts 资源 →
 启动器 patch → zhlink（QQ 群号链接）→ 全部 verify（逐方法 IL 比对）。
 
-产物在 `/tmp/official/out/` 与 `/tmp/launcher/SoloStone-zh.exe`。
-打包：`python3 tools080/package080.py <版本号>`（哈希自动注入安装脚本，
+产物在 `/tmp/official/out/` 与 `/tmp/launcher081/SoloStone-zh.exe`。
+打包：`python3 tools081/package081.py <版本号>`（哈希自动注入安装脚本，
 prev 允许列表由 `hash_history.json` 同 upstream 滚动生成，打包后自检）。
 
 ## 目录
 
-- `zh_CN_translation/`：patch_spec_080.json（界面替换规格）、launcher_zh.json、
-  data_080/（商店/NPC/冒险/facts 数据）、patch_tool/、安装与同步脚本
-- `tools080/`：build080.sh、package080.py、setup-toolchain.sh、stubs/、迁移工具
+- `zh_CN_translation/`：patch_spec_081.json（界面替换规格）、launcher_zh.json、
+  data_081/（商店/NPC/冒险/facts 数据）、patch_tool/、安装与同步脚本
+- `tools081/`：build081.sh、package081.py、setup-toolchain.sh、stubs/、迁移工具
 - `CHANGELOG.md`：完整更新日志
 """
 
 BAT = """@echo off
 chcp 936 >nul
-title SoloStone 0.8.0 简体中文补丁 - 一键汉化 / 还原
+title SoloStone 0.8.1 简体中文补丁 - 一键汉化 / 还原
 echo.
-echo  SoloStone 0.8.0 简体中文补丁（界面 + 卡牌库）
+echo  SoloStone 0.8.1 简体中文补丁（界面 + 卡牌库）
 echo  补丁可以放在任意位置，脚本会自动找到游戏目录并安装。
 echo  请确认 SoloStone 启动器和炉石客户端都已关闭。
 echo  反馈 / 交流群：QQ 群 696678494
@@ -280,12 +266,12 @@ def self_check(zip_path):
 
 def find_built():
     for plugin, core, launcher in [
-        ('/tmp/s080/out/SoloStone.Plugin.dll', '/tmp/s080/out/SabberStoneCore.dll', '/tmp/s080/out/SoloStone.exe'),
-        ('/tmp/official/out/SoloStone.Plugin.dll', '/tmp/official/out/SabberStoneCore.dll', '/tmp/launcher/SoloStone-zh.exe'),
+        ('/tmp/s081/out/SoloStone.Plugin.dll', '/tmp/s081/out/SabberStoneCore.dll', '/tmp/s081/out/SoloStone.exe'),
+        ('/tmp/official/out/SoloStone.Plugin.dll', '/tmp/official/out/SabberStoneCore.dll', '/tmp/launcher081/SoloStone-zh.exe'),
     ]:
         if all(os.path.exists(p) for p in (plugin, core, launcher)):
             return plugin, core, launcher
-    raise SystemExit('找不到构建产物，先运行 build080.sh')
+    raise SystemExit('找不到构建产物，先运行 build081.sh')
 
 def main(argv):
     force = '--force' in argv
@@ -295,8 +281,8 @@ def main(argv):
     version = args[0]
     if not re.fullmatch(r'v\d+\.\d+(\.\d+)?', version):
         raise SystemExit(f'版本号格式应为 vX.Y 或 vX.Y.Z，收到 {version}')
-    zip_path = os.path.join(FILES, f'SoloStone-0.8.0-zh-CN-{version}.zip')
-    src_zip = os.path.join(FILES, f'SoloStone-0.8.0-zh-CN-{version}-source.zip')
+    zip_path = os.path.join(FILES, f'SoloStone-0.8.1-zh-CN-{version}.zip')
+    src_zip = os.path.join(FILES, f'SoloStone-0.8.1-zh-CN-{version}-source.zip')
     if (os.path.exists(zip_path) or os.path.exists(src_zip)) and not force:
         raise SystemExit(f'{version} 的包已存在，拒绝覆盖（确认要重打加 --force）')
     history = json.load(open(HISTORY_PATH, encoding='utf-8'))
@@ -313,7 +299,7 @@ def main(argv):
     plugin_hash = sha256(os.path.join(STAGE, 'SoloStone.Plugin.dll'))
     core_hash = sha256(os.path.join(STAGE, 'SabberStoneCore.dll'))
     launcher_hash = sha256(os.path.join(STAGE, 'SoloStone.exe'))
-    prevs = prev_hashes(history, version, plugin_hash)
+    prevs = prev_versions(history, version)
     script = open(os.path.join(ZH, 'install_zh.ps1'), encoding='utf-8-sig').read()
     script = inject_hashes(script, plugin_hash, core_hash, launcher_hash, prevs, history, version)
     with open(os.path.join(STAGE, 'install_zh.ps1'), 'w', encoding='utf-8-sig', newline='\r\n') as f:
@@ -345,26 +331,26 @@ def main(argv):
     with open(HISTORY_PATH, 'w', encoding='utf-8') as f:
         json.dump(history, f, ensure_ascii=False, indent=2); f.write('\n')
     with zipfile.ZipFile(src_zip, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        z.write(os.path.join(ZH, 'patch_spec_080.json'), 'zh_CN_translation/patch_spec_080.json')
+        z.write(os.path.join(ZH, 'patch_spec_081.json'), 'zh_CN_translation/patch_spec_081.json')
         z.write(os.path.join(ZH, 'launcher_zh.json'), 'zh_CN_translation/launcher_zh.json')
         z.write(os.path.join(ZH, 'patch_tool', 'Program.cs'), 'zh_CN_translation/patch_tool/Program.cs')
         z.write(os.path.join(ZH, 'install_zh.ps1'), 'zh_CN_translation/install_zh.ps1')
         z.write(os.path.join(ZH, 'sync_hash.ps1'), 'zh_CN_translation/sync_hash.ps1')
-        for root, dirs, files in os.walk(os.path.join(ZH, 'data_080')):
+        for root, dirs, files in os.walk(os.path.join(ZH, 'data_081')):
             for fn in files:
                 full = os.path.join(root, fn)
-                z.write(full, 'zh_CN_translation/data_080/' + os.path.relpath(full, os.path.join(ZH, 'data_080')))
-        for fn in ['align080.py', 'align080b.py', 'candidates.py', 'merge_data080.py',
-                   'package080.py', 'setup-toolchain.sh', 'build080.sh']:
-            z.write(os.path.join(ZH, 'tools', fn), 'tools080/' + fn)
+                z.write(full, 'zh_CN_translation/data_081/' + os.path.relpath(full, os.path.join(ZH, 'data_081')))
+        for fn in ['align081.py', 'merge_data081.py',
+                   'package081.py', 'setup-toolchain.sh', 'build081.sh']:
+            z.write(os.path.join(ZH, 'tools', fn), 'tools081/' + fn)
         for fn in sorted(os.listdir(os.path.join(ZH, 'tools', 'stubs'))):
-            z.write(os.path.join(ZH, 'tools', 'stubs', fn), 'tools080/stubs/' + fn)
-        z.write(HISTORY_PATH, 'tools080/hash_history.json')
+            z.write(os.path.join(ZH, 'tools', 'stubs', fn), 'tools081/stubs/' + fn)
+        z.write(HISTORY_PATH, 'tools081/hash_history.json')
         z.write(os.path.join(ZH, 'CHANGELOG.md'), 'CHANGELOG.md')
-        for vlog in ['/tmp/s080/verify-plugin.log', '/tmp/s080/verify-core.log', '/tmp/s080/verify-launcher.log']:
+        for vlog in ['/tmp/s081/verify-plugin.log', '/tmp/s081/verify-core.log', '/tmp/s081/verify-launcher.log']:
             if os.path.exists(vlog):
                 z.write(vlog, f'verify-{version}-' + os.path.basename(vlog).replace('verify-', ''))
-        z.writestr('README-0.8.0.md', make_rebuild_readme(version))
+        z.writestr('README-0.8.1.md', make_rebuild_readme(version))
     print('source zip', src_zip, os.path.getsize(src_zip), sha256(src_zip))
     print(f'hash_history.json 已记录 {version}，prev 链 {[v["version"] for v in prevs]}')
     return 0

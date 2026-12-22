@@ -364,7 +364,7 @@
    "Class": "HERO_04",
    "HeroSkin": "HERO_04c",
    "Description": "安诺因爵士",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -403,7 +403,7 @@
    "Class": "HERO_02",
    "HeroSkin": "HERO_02c",
    "Description": "雷电之王",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -481,7 +481,7 @@
    "Class": "HERO_05",
    "HeroSkin": "HERO_05d",
    "Description": "战歌雷克萨",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -611,7 +611,7 @@
    "Class": "HERO_08",
    "HeroSkin": "HERO_08l",
    "Description": "女伯爵卡特拉娜·普瑞斯托",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -715,7 +715,7 @@
    "Class": "HERO_06",
    "HeroSkin": "HERO_06r",
    "Description": "雪怒",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -754,7 +754,7 @@
    "Class": "HERO_04",
    "HeroSkin": "HERO_04w",
    "Description": "芬利·莫格顿爵士",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -806,7 +806,7 @@
    "Class": "HERO_01",
    "HeroSkin": "HERO_01v",
    "Description": "德纳修斯大帝",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -858,7 +858,7 @@
    "Class": "HERO_07",
    "HeroSkin": "HERO_07z",
    "Description": "玛尔加尼斯",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -923,7 +923,7 @@
    "Class": "HERO_10",
    "HeroSkin": "HERO_10x",
    "Description": "年兽",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -988,7 +988,7 @@
    "Class": "HERO_09",
    "HeroSkin": "HERO_09ab",
    "Description": "赫达尼斯",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1105,7 +1105,7 @@
    "Class": "HERO_07",
    "HeroSkin": "HERO_07am_Godfrey",
    "Description": "高弗雷勋爵",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -1118,7 +1118,7 @@
    "Class": "HERO_10",
    "HeroSkin": "HERO_10ak_Kailene",
    "Description": "凯琳·凝眸",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1157,7 +1157,7 @@
    "Class": "HERO_02",
    "HeroSkin": "HERO_02at_Nerzhul_hl",
    "Description": "耐奥祖",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
   },
@@ -1170,7 +1170,7 @@
    "Class": "HERO_11",
    "HeroSkin": "HERO_11u_Arfus",
    "Description": "阿尔福斯",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1196,7 +1196,7 @@
    "Class": "HERO_11",
    "HeroSkin": "HERO_11v",
    "Description": "波克西",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1209,7 +1209,7 @@
    "Class": "HERO_04",
    "HeroSkin": "HERO_04au",
    "Description": "奥伯妮·亮鬃",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1222,7 +1222,7 @@
    "Class": "HERO_08",
    "HeroSkin": "HERO_08bc",
    "Description": "玛里苟斯",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
   },
@@ -1261,7 +1261,7 @@
    "Class": "HERO_01",
    "HeroSkin": "HERO_01au",
    "Description": "督军德拉卡",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1300,7 +1300,7 @@
    "Class": "HERO_06",
    "HeroSkin": "HERO_06as",
    "Description": "莱雅娜",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -1326,7 +1326,7 @@
    "Class": "HERO_02",
    "HeroSkin": "HERO_02az",
    "Description": "阿卡玛",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -1482,7 +1482,7 @@
    "Class": "HERO_11",
    "HeroSkin": "HERO_11ae",
    "Description": "乌索克",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
   },
@@ -1495,7 +1495,7 @@
    "Class": "HERO_07",
    "HeroSkin": "HERO_07az",
    "Description": "萨维斯",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1508,7 +1508,7 @@
    "Class": "HERO_06",
    "HeroSkin": "HERO_06ay",
    "Description": "寒冬女王",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
   },
@@ -1547,7 +1547,7 @@
    "Class": "HERO_02",
    "HeroSkin": "HERO_02bf",
    "Description": "冰霜之王埃霍恩",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1560,7 +1560,7 @@
    "Class": "HERO_07",
    "HeroSkin": "HERO_07bb",
    "Description": "灵魂歌者安布拉",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1586,7 +1586,7 @@
    "Class": "HERO_03",
    "HeroSkin": "HERO_03bc",
    "Description": "阿塔尼斯",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1612,7 +1612,7 @@
    "Class": "HERO_05",
    "HeroSkin": "HERO_05az",
    "Description": "凯瑞甘",
-   "verify": true,
+   "verify": false,
    "Tier": "Legendary",
    "Curation": "Alternate"
   },
@@ -1625,7 +1625,7 @@
    "Class": "HERO_05",
    "HeroSkin": "HERO_05ba",
    "Description": "贡克",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
   },
@@ -1638,7 +1638,7 @@
    "Class": "HERO_08",
    "HeroSkin": "HERO_08bk",
    "Description": "艾格文",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1651,7 +1651,7 @@
    "Class": "HERO_01",
    "HeroSkin": "HERO_01bf",
    "Description": "珊蒂斯·羽月",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1664,7 +1664,7 @@
    "Class": "HERO_10",
    "HeroSkin": "HERO_10bb",
    "Description": "蒂尔德拉",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1690,7 +1690,7 @@
    "Class": "HERO_03",
    "HeroSkin": "HERO_03bg",
    "Description": "苔丝·格雷迈恩",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
   },
@@ -1703,7 +1703,7 @@
    "Class": "HERO_09",
    "HeroSkin": "HERO_09be",
    "Description": "女皇阿莱克丝塔萨",
-   "verify": true,
+   "verify": false,
    "Tier": "Legendary",
    "Curation": "Alternate"
   },
@@ -1729,7 +1729,7 @@
    "Class": "HERO_08",
    "HeroSkin": "HERO_08bo",
    "Description": "时光旅行者克罗米",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1768,7 +1768,7 @@
    "Class": "HERO_04",
    "HeroSkin": "HERO_04bf",
    "Description": "格尔宾·梅卡托克",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1833,7 +1833,7 @@
    "Class": "HERO_05",
    "HeroSkin": "HERO_05bh",
    "Description": "女妖之王希尔瓦娜斯",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1846,7 +1846,7 @@
    "Class": "HERO_10",
    "HeroSkin": "HERO_10bg",
    "Description": "噬魂者阿莱莉",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -1859,7 +1859,7 @@
    "Class": "HERO_07",
    "HeroSkin": "HERO_07bj",
    "Description": "威尔弗雷德·菲兹班",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1885,7 +1885,7 @@
    "Class": "HERO_03",
    "HeroSkin": "HERO_03bk",
    "Description": "希奈丝特拉",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1937,7 +1937,7 @@
    "Class": "HERO_11",
    "HeroSkin": "HERO_11ax",
    "Description": "维克多·奈法里奥斯勋爵",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -1950,7 +1950,7 @@
    "Class": "HERO_06",
    "HeroSkin": "HERO_06bm",
    "Description": "麦琳瑟拉",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -1976,7 +1976,7 @@
    "Class": "HERO_03",
    "HeroSkin": "HERO_03bm",
    "Description": "马迪亚斯·肖尔",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
   },
@@ -2015,7 +2015,7 @@
    "Class": "HERO_01",
    "HeroSkin": "HERO_01bt",
    "Description": "加兹鲁维",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -2028,7 +2028,7 @@
    "Class": "HERO_09",
    "HeroSkin": "HERO_09bn",
    "Description": "戈霍恩",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -2054,7 +2054,7 @@
    "Class": "HERO_10",
    "HeroSkin": "HERO_10br",
    "Description": "伊莉达·寻罪",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -2067,7 +2067,7 @@
    "Class": "HERO_08",
    "HeroSkin": "HERO_08ck",
    "Description": "米尔豪斯·法力风暴",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -2080,7 +2080,7 @@
    "Class": "HERO_04",
    "HeroSkin": "HERO_04cb",
    "Description": "救赎者阿拉托尔",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -2093,7 +2093,7 @@
    "Class": "HERO_03",
    "HeroSkin": "HERO_03by",
    "Description": "艾雅·黑掌",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -2106,7 +2106,7 @@
    "Class": "HERO_06",
    "HeroSkin": "HERO_06bv",
    "Description": "艾欧娜尔",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -2132,7 +2132,7 @@
    "Class": "HERO_01",
    "HeroSkin": "HERO_01cb",
    "Description": "恐惧之王迪亚波罗",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
   },
@@ -2158,7 +2158,7 @@
    "Class": "HERO_11",
    "HeroSkin": "HERO_11bl",
    "Description": "泰隆·血魔",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -2197,7 +2197,7 @@
    "Class": "HERO_05",
    "HeroSkin": "HERO_05ce",
    "Description": "温蕾萨·风行者",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
   },
